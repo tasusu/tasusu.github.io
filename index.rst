@@ -64,3 +64,4 @@ Notes (in Japanese) ノート
     tikz
     tikzgraph
     biblatex
+    GRH-lean-ism-hpc
