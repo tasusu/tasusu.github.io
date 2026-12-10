@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <meta property="article:modified_time" content="2026-12-09T11:50:57+09:00" />
+    <meta property="article:modified_time" content="2026-12-10T15:04:37+09:00" />
     <title>統計数理スパコンによる大規模Leanコンパイルの実証レポート &#8212; Tasuku Soma&#39;s webpage</title>
   
   
@@ -31,7 +31,7 @@
 <link href="_static/styles/pydata-sphinx-theme.css?digest=64cc4de3f052d77215f0" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
-    <link rel="stylesheet" type="text/css" href="_static/twemoji.css" />
+    <link rel="stylesheet" type="text/css" href="_static/twemoji.css?v=2199c511" />
     <link rel="stylesheet" type="text/css" href="_static/custom.css?v=121e4de9" />
   
   <!-- So that users can add custom icons -->
@@ -44,7 +44,7 @@
     <script src="_static/doctools.js?v=9bcbadda"></script>
     <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="https://cdn.jsdelivr.net/npm/@twemoji/api@latest/dist/twemoji.min.js"></script>
-    <script src="_static/twemoji.js"></script>
+    <script src="_static/twemoji.js?v=a4381b3f"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'GRH-lean-ism-hpc';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="genindex.html" />
@@ -54,7 +54,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
-    <meta name="docbuild:last-update" content="Dec 09, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 10, 2026"/>
   
     
     <script src="_static/searchtools.js"></script>
@@ -446,6 +446,10 @@
 <p>まず、依存関係が閉じた24モジュールからなる小規模なテストで実行環境を確認した。その後、全体のビルドジョブ内でも同じ24モジュールを再ビルドし、先行試行との成果物の一致を確認してから、全体の処理に移行した。</p>
 <p>ビルドの初期設定は、<strong>最大96コンパイラプロセス、各2スレッド</strong>とした。Leanのヘッダパーサを用いて構築した依存関係グラフは175,187頂点の有向非巡回グラフであり、最大深さは203であった。依存関係グラフに従って実行可能なモジュールを選択し、推移的なimport依存集合が大きいモジュールには、より多くの実行枠を予約するスケジューラを実装した。また、cgroupのメモリ使用量が割当上限の70%を超えた場合、新たなプロセスの起動を抑制した。これは既存プロセスのメモリ増加を制限する仕組みではないため、70%が実際のメモリ使用量の上限となるわけではない。</p>
 <p>共有ストレージ（Lustre）と計算ノードのローカル領域の使い分けも重要であった。実行時の入力および成果物の参照にはローカル領域を用い、各モジュールの処理が完了した段階で成果物をLustreへ保存し、成功記録を残した。共有ストレージ上に入力を配置した事前試験では、Mathlibのimport処理が制限時間内に完了しなかった一方、ローカル領域を利用した試験では正常に完了したため、この構成を採用した。これにより、後続のコンパイラはローカル領域の成果物を参照でき、ジョブ終了後にも必要な成果物を共有ストレージから利用できる。なお、共有ストレージ上での遅延の詳細な原因は切り分けていない。</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>独自の補助ライブラリ等を利用せずに、そのまま<code class="docutils literal notranslate"><span class="pre">lake</span> <span class="pre">build</span></code>を行った場合、48時間を過ぎてもビルドが完了しなかった。そのため、大規模なビルドにあたっては、補助ライブラリや実行環境の工夫が必要であると考えられる。</p>
+</div>
 </section>
 <section id="id5">
 <h2>5. 環境整備で遭遇した問題と対処<a class="headerlink" href="#id5" title="Link to this heading">#</a></h2>
@@ -533,7 +537,6 @@
 <li><p>複数ノードを利用した分散ビルド</p></li>
 <li><p>並列度・CPU割当・メモリ使用量とビルド時間の関係の評価</p></li>
 <li><p>Mathlibキャッシュを利用しない場合の所要時間の計測</p></li>
-<li><p>補助ライブラリを使用しない標準の実行条件での性能評価</p></li>
 <li><p>検証工程ごとの計算資源要求の最適化</p></li>
 </ul>
 </section>
@@ -647,7 +650,7 @@
     <div class="footer-items__end">
       
         <div class="footer-item"><p class="last-updated">
-  Last updated on Dec 09, 2026.
+  Last updated on Dec 10, 2026.
 </p></div>
       
         <div class="footer-item">
