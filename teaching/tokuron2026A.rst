@@ -59,6 +59,12 @@ Topics
    - Independent matching
    - Circuits
    - Algorithms
+   
+   📝Further reading: 
+
+   - `Iri--Tomizawa (1976), AN ALGORITHM FOR FINDING AN OPTIMAL "INDEPENDENT ASSIGNMENT" <https://doi.org/10.15807/jorsj.19.32>`_
+
+   - `Gabow--Xu (1996), Efficient Theoretic and Practical Algorithms for Linear Matroid Intersection Problems <https://doi.org/10.1006/jcss.1996.0054>`_
 
 9. Submodular Minimization
 
